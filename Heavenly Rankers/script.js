@@ -1,0 +1,1 @@
+console.log("VortexCode1.2 Initialized.");
