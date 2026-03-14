@@ -13,6 +13,7 @@
 | Nitya Goel | Frontend Lead |
 | Abhishek | Backend Lead |
 | Vishandeep | Blockchain Lead |
+| Shaurya | Full Stack |
 
 ## 📌 Problem Statement
 **PS3 — E-Commerce on Weilchain**
