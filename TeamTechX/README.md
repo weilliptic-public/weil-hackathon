@@ -233,12 +233,31 @@ The `.env.example` comes pre-filled with our deployed contract addresses — jus
 ```bash
 cd poi-system/applets
 cargo build --release --target wasm32-unknown-unknown
+```
 
-# Deploy via weil-cli
+Deploy all 5 applets via weil-cli:
+
+```bash
 weil-cli --sentinel-host https://sentinel.weilliptic.ai
 > wallet load ~/.weilliptic/account.wc
-> deploy -w <pod_id> -f target/wasm32-unknown-unknown/release/poi_staking.wasm -p poi-staking/poi_staking.widl -i '{"author":"cerebralstoic"}'
+
+# 1. Staking applet
+> deploy -w <pod_id> -f target/wasm32-unknown-unknown/release/poi_staking.wasm -p poi-staking/poi_staking.widl -i '{"author":"<your_name>"}'
+
+# 2. Registry applet (attestation storage)
+> deploy -w <pod_id> -f target/wasm32-unknown-unknown/release/poi_registry.wasm -p poi-registry/poi_registry.widl -i '{"author":"<your_name>"}'
+
+# 3. Executor (Icarus MCP agent)
+> deploy -w <pod_id> -f target/wasm32-unknown-unknown/release/poi_executor.wasm -p poi-executor/poi_executor.widl -i '{"author":"<your_name>"}'
+
+# 4. Governance (Cerebrum HITL step agent — needs executor address)
+> deploy -w <pod_id> -e -f target/wasm32-unknown-unknown/release/poi_governance.wasm -p poi-governance/poi_governance.widl -i '{"author":"<your_name>","mcp_contract_addresses":["<executor_address>"]}'
+
+# 5. Orchestrator (Cerebrum pipeline tracker — needs executor address)
+> deploy -w <pod_id> -e -f target/wasm32-unknown-unknown/release/poi_orchestrator.wasm -p poi-orchestrator/poi_orchestrator.widl -i '{"author":"<your_name>","mcp_contract_addresses":["<executor_address>"]}'
 ```
+
+> **Note:** Cerebrum agents (governance, orchestrator) require the `-e` flag and the executor's contract address. Deploy the executor first, then use its address for the other two.
 
 ## Demo Walkthrough
 
