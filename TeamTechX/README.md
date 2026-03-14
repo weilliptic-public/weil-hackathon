@@ -165,10 +165,26 @@ poi-system/
 
 - Python 3.11+
 - Node.js 18+
-- Rust + `wasm32-unknown-unknown` target
-- Ollama with `llama3.1:8b` model (or OpenAI API key)
+- Rust + `wasm32-unknown-unknown` target (only if building applets from source)
+- [Ollama](https://ollama.com) installed and running
 - WADK (`weil_wallet` Python package from [WADK](https://github.com/weilliptic-public/wadk))
 - WeilChain wallet (`~/.weilliptic/account.wc`)
+
+### Install Ollama & Pull LLM Model
+
+```bash
+# Install Ollama from https://ollama.com/download
+# Then pull the required model:
+ollama pull llama3.1:8b
+
+# Or use a smaller model for faster inference:
+ollama pull qwen2.5:1.5b
+
+# Verify Ollama is running:
+ollama list
+```
+
+> **Note:** If you don't want to run Ollama locally, set `POI_LLM_PROVIDER=openai` and provide your `POI_OPENAI_API_KEY` in `.env` to use OpenAI GPT instead.
 
 ### 1. Agent Backend
 
@@ -205,21 +221,12 @@ Open `http://localhost:5173` in your browser.
 
 ### 3. Environment Variables
 
-Create `poi-system/agent/.env`:
-
-```env
-POI_STAKING_CONTRACT=<your_staking_address>
-POI_REGISTRY_CONTRACT=<your_registry_address>
-POI_GOVERNANCE_CONTRACT=<your_governance_address>
-POI_EXECUTOR_CONTRACT=<your_executor_address>
-POI_ORCHESTRATOR_CONTRACT=<your_orchestrator_address>
-POI_AGENT_ID=<your_wallet_address>
-WEILCHAIN_LIVE=1
-SENTINEL_HOST=https://sentinel.weilliptic.ai
-POI_LLM_PROVIDER=ollama
-POI_LLM_MODEL=llama3.1:8b
-POI_OLLAMA_URL=http://localhost:11434
+```bash
+cd poi-system/agent
+cp .env.example .env
 ```
+
+The `.env.example` comes pre-filled with our deployed contract addresses — just copy and run. No changes needed unless you want to deploy your own applets.
 
 ### 4. Build & Deploy Applets (optional — already deployed)
 
